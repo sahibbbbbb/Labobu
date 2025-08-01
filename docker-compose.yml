@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  frontend:
+    # Docker ko batayein ki frontend ka code './frontend' folder mein hai
+    build: ./labobu-frontend
+    container_name: labobu_frontend
+    ports:
+      - "3000:80"
+
+  backend:
+    # Docker ko batayein ki backend ka code './backend' folder mein hai
+    build: ./LABOBU-PROJECT
+    container_name: LABOBU_PROJECT
+    env_file:
+      - ./LABOBU-PROJECT/.env
